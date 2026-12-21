@@ -9,6 +9,8 @@ import {
   type FormErrors,
 } from "@/lib/orders/checkout";
 import { buildOrderMessage, buildWhatsAppUrl, type OrderLine } from "@/lib/orders/whatsapp";
+import { getClientIp } from "@/lib/security/client-ip";
+import { checkoutLimit } from "@/lib/security/rate-limit";
 
 type CartInput = {
   id: number;
@@ -54,6 +56,16 @@ export async function createOrder(
   }
 
   const subtotal = lines.reduce((total, line) => total + line.price * line.qty, 0);
+
+  // dihitung setelah form valid, biar salah isi form ga ngabisin jatah
+  const limit = checkoutLimit(await getClientIp());
+  if (!limit.ok) {
+    return {
+      ok: false,
+      message:
+        "Terlalu banyak pesanan dari perangkat ini. Coba lagi nanti atau hubungi kami lewat WhatsApp.",
+    };
+  }
 
   // 3. Simpan pesanan + item-itemnya sekaligus
   const order = await prisma.order.create({
