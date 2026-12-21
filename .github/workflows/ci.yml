@@ -45,3 +45,13 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  docker:
+    name: Build image docker
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # cuma ngecek Dockerfile bisa di-build, image ga dikirim ke mana-mana
+      - name: Build image
+        run: docker build -t solutioncorp-store:ci .
