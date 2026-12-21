@@ -49,4 +49,7 @@ next-env.d.ts
 /uploads
 
 # catatan
-catatan.md/scripts-dist
+catatan.md
+
+# hasil bundle script di docker
+/scripts-dist
