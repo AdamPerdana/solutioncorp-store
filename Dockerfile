@@ -13,9 +13,10 @@ ENV NEXT_TELEMETRY_DISABLED=1
 RUN npx prisma generate && npm run build
 
 # script bikin admin dijadiin 1 file biar bisa jalan tanpa tsx
+# yang ga ikut digabung cuma paket yang pasti ada di node_modules standalone
 RUN npx esbuild scripts/create-admin.ts --bundle --platform=node --format=esm \
     --outfile=scripts-dist/create-admin.mjs \
-    --external:@prisma/* --external:bcryptjs --external:mariadb \
+    --external:@prisma/client --external:@prisma/client-runtime-utils \
     --banner:js="import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);"
 
 RUN mkdir -p public
