@@ -21,6 +21,8 @@ export const metadata: Metadata = {
   title: "Solution Corp Indonesia | Sterno Gel & Kaleng",
   description:
     "Distributor sterno gel dan kaleng untuk Hotel, Restoran, dan Katering di seluruh Indonesia.",
+  // web udah tema gelap, jadi ekstensi Dark Reader ga usah ngubah warna
+  other: { "darkreader-lock": "" },
 };
 
 export default function RootLayout({

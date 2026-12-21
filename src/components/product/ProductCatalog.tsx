@@ -27,9 +27,9 @@ export default function ProductCatalog({ products }: ProductCatalogProps) {
         </Paper>
       ) : (
         <Grid container spacing={2}>
-          {products.map((product, index) => (
+          {products.map((product) => (
             <Grid key={product.id} size={{ xs: 6, sm: 4, md: 3 }}>
-              <ProductCard product={product} featured={index === 0} />
+              <ProductCard product={product} />
             </Grid>
           ))}
         </Grid>

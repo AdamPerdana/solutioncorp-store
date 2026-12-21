@@ -1,7 +1,14 @@
 import type { CheckoutData } from "@/types";
 import { formatRupiah } from "@/lib/utils/format";
 
-export const ADMIN_WHATSAPP = "628882234566";
+// nomor WA admin dari .env, format 62xxx tanpa + dan spasi
+export function getAdminWhatsApp(): string {
+  const number = process.env.ADMIN_WHATSAPP;
+  if (!number || !/^62\d{8,13}$/.test(number)) {
+    throw new Error("ADMIN_WHATSAPP di .env belum diisi atau formatnya bukan 62xxx");
+  }
+  return number;
+}
 
 export type OrderLine = {
   name: string;
@@ -43,5 +50,5 @@ export function buildOrderMessage(
 }
 
 export function buildWhatsAppUrl(message: string): string {
-  return `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${getAdminWhatsApp()}?text=${encodeURIComponent(message)}`;
 }
