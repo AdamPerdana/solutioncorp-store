@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import { ThemeProvider } from "@mui/material/styles";
@@ -35,6 +35,11 @@ export const metadata: Metadata = {
   },
   // web udah tema gelap, jadi ekstensi Dark Reader ga usah ngubah warna
   other: { "darkreader-lock": "" },
+};
+
+// warna bar browser di HP, samain sama background web
+export const viewport: Viewport = {
+  themeColor: "#07090B",
 };
 
 export default function RootLayout({
