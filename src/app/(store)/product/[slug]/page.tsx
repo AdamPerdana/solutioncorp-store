@@ -45,9 +45,19 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     return { title: "Produk tidak ditemukan | Solution Corp Indonesia" };
   }
 
+  const title = `${product.name} | Solution Corp Indonesia`;
+  const url = `/product/${product.slug}`;
+
   return {
-    title: `${product.name} | Solution Corp Indonesia`,
+    title,
     description: product.description,
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description: product.description,
+      url,
+      images: product.image ? [{ url: product.image, alt: product.name }] : undefined,
+    },
   };
 }
 
