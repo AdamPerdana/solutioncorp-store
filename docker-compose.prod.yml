@@ -1,0 +1,25 @@
+name: solutioncorp-store
+
+services:
+  web:
+    build: .
+    image: solutioncorp-store
+    container_name: store-web
+    restart: unless-stopped
+    env_file: .env.store
+    # cuma kebuka di server sendiri, buat tes lewat tailscale serve
+    ports:
+      - "127.0.0.1:8083:3000"
+    volumes:
+      - ./uploads:/app/uploads
+    networks:
+      - db
+      - proxy
+
+networks:
+  # MySQL
+  db:
+    external: true
+  # cloudflared
+  proxy:
+    external: true
