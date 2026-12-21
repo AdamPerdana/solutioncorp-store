@@ -1,0 +1,47 @@
+name: CI
+
+# jalan tiap ada PR ke main dan tiap ada yang masuk ke main
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# kalau push lagi ke PR yang sama, yang lama dibatalin
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Test, lint, build
+    runs-on: ubuntu-latest
+
+    # prisma & build cuma butuh format url, ga konek ke database beneran
+    env:
+      DATABASE_URL: mysql://ci:ci@localhost:3306/ci
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Prisma generate
+        run: npx prisma generate
+
+      - name: Test
+        run: npm test
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Cek tipe
+        run: npx tsc --noEmit
+
+      - name: Build
+        run: npm run build
