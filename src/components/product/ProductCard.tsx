@@ -13,10 +13,9 @@ import { formatRupiah } from "@/lib/utils/format";
 
 type ProductCardProps = {
   product: Product;
-  featured?: boolean;
 };
 
-export default function ProductCard({ product, featured = false }: ProductCardProps) {
+export default function ProductCard({ product }: ProductCardProps) {
   return (
     <Card sx={{ height: "100%", border: 1, borderColor: "divider" }}>
       <CardActionArea

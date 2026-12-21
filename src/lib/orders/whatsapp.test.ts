@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { ADMIN_WHATSAPP, buildOrderMessage, buildWhatsAppUrl, type OrderLine } from "@/lib/orders/whatsapp";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { buildOrderMessage, buildWhatsAppUrl, getAdminWhatsApp, type OrderLine } from "@/lib/orders/whatsapp";
 import type { CheckoutData } from "@/types";
 
 const customer: CheckoutData = {
@@ -55,7 +55,39 @@ describe("buildOrderMessage", () => {
   });
 });
 
+// nomor contoh, bukan nomor asli
+const ADMIN_WHATSAPP = "6280000000000";
+
+describe("getAdminWhatsApp", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("ambil nomor dari env", () => {
+    vi.stubEnv("ADMIN_WHATSAPP", ADMIN_WHATSAPP);
+    expect(getAdminWhatsApp()).toBe(ADMIN_WHATSAPP);
+  });
+
+  it("error kalau env kosong", () => {
+    vi.stubEnv("ADMIN_WHATSAPP", "");
+    expect(() => getAdminWhatsApp()).toThrow("ADMIN_WHATSAPP");
+  });
+
+  it("error kalau formatnya bukan 62xxx", () => {
+    vi.stubEnv("ADMIN_WHATSAPP", "08123456789");
+    expect(() => getAdminWhatsApp()).toThrow("ADMIN_WHATSAPP");
+  });
+});
+
 describe("buildWhatsAppUrl", () => {
+  beforeEach(() => {
+    vi.stubEnv("ADMIN_WHATSAPP", ADMIN_WHATSAPP);
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
   it("mengarah ke nomor WA admin", () => {
     const url = buildWhatsAppUrl("Halo");
     expect(url.startsWith(`https://wa.me/${ADMIN_WHATSAPP}?text=`)).toBe(true);
