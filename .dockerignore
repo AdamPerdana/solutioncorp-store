@@ -1,0 +1,12 @@
+**/node_modules
+.next
+.git
+.github
+.env*
+uploads
+scripts-dist
+src/generated
+coverage
+*.log
+tsconfig.tsbuildinfo
+README.md
