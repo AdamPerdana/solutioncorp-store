@@ -17,8 +17,8 @@ produk dan pantau pesanan masuk.
 </p>
 
 <p>
+  <img src="screenshots/admin-ringkasan.png" width="49%" alt="Admin ringkasan" />
   <img src="screenshots/admin-produk.png" width="49%" alt="Admin produk" />
-  <img src="screenshots/admin-leads.png" width="49%" alt="Admin pesanan masuk" />
 </p>
 
 <img src="screenshots/home-hp.png" width="260" alt="Beranda di HP" />
