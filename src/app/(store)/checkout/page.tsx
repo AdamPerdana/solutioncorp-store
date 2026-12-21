@@ -5,6 +5,7 @@ import CheckoutForm from "@/components/checkout/CheckoutForm";
 
 export const metadata: Metadata = {
   title: "Checkout | Solution Corp Indonesia",
+  robots: { index: false, follow: false },
 };
 
 export default function CheckoutPage() {

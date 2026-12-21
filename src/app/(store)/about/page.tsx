@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   title: "Tentang Kami | Solution Corp Indonesia",
   description:
     "PT Solution Corp Indonesia, distributor resmi sterno gel dan kaleng untuk Hotel, Restoran, dan Katering.",
+  alternates: { canonical: "/about" },
 };
 
 type Value = {
